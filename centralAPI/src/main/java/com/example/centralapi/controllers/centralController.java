@@ -31,7 +31,10 @@ public class centralController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<AlumniDTO>> searchAlumni (@RequestBody AlumniSearchRequestDTO requestDTO) {
+    public ResponseEntity<List<AlumniDTO>> searchAlumni(
+            @RequestParam String university,
+            @RequestParam String role) {
+        AlumniSearchRequestDTO requestDTO = new AlumniSearchRequestDTO(university, role);
         List<AlumniDTO> results = alumniService.searchAlumni(requestDTO);
         return ResponseEntity.ok(results);
     }
@@ -41,3 +44,4 @@ public class centralController {
         return new ResponseEntity<>(alumniService.getAll(), HttpStatus.OK);
     }
 }
+
