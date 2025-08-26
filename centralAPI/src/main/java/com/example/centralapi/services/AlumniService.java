@@ -11,8 +11,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
@@ -155,7 +153,7 @@ public class AlumniService {
         }
         System.out.println(jsonUrl);
         WebClient webClient = WebClient.create();
-        System.out.println("TRyiing to fetch");
+        System.out.println("Trying to fetch");
         String jsonContent
                 = webClient.get()
                 .uri(jsonUrl)
